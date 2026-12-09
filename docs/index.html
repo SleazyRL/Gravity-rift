@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e18">
+  <title>Gravity Rift — Arène à grappin</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell mast">
+    <a class="wordmark" href="./"><span class="logo" aria-hidden="true">✦</span> GRAVITY<span>RIFT</span></a>
+    <div class="status"><i></i><span id="status" role="status">Mode entraînement</span></div>
+  </div></header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <div class="eyebrow"><span></span> ARÈNE MULTIJOUEUR</div>
+        <h1>Gravity <em>Rift</em></h1>
+        <p>Maîtrise le grappin et bats ton record d’altitude.</p>
+      </div>
+      <div class="mode-summary"><span>✦</span><div><strong>Ascension infinie</strong><small>LASERS · DRONES · ONDE</small></div></div>
+    </section>
+    <div class="layout">
+      <section class="panel stage" aria-label="Arène">
+        <header class="stage-head">
+          <div class="map"><span aria-hidden="true">⌖</span><div><strong>La Faille</strong><small id="arenaMode">ENTRAÎNEMENT</small></div></div>
+          <div class="stats"><div><small>ALTITUDE MAX.</small><strong id="score">0 m</strong></div><div><small>RECORD</small><strong id="record">0 m</strong></div></div>
+        </header>
+        <div class="viewport">
+          <canvas width="1200" height="650" aria-label="Terrain de jeu"></canvas>
+          <div class="cover" id="cover">
+            <div class="emblem" aria-hidden="true">✦</div>
+            <h2 id="coverTitle">Jusqu’où monteras-tu ?</h2>
+            <p id="coverText">Évite les lasers et lâche les prises orange avant qu’elles cèdent.</p>
+            <button type="button" class="primary" id="practice"><span aria-hidden="true">▶︎</span> Lancer l’ascension</button>
+          </div>
+        </div>
+        <div class="touch" aria-label="Commandes tactiles"><button type="button" data-key="l" aria-label="Gauche">◀</button><button type="button" data-key="r" aria-label="Droite">▶︎</button><button type="button" data-key="j" aria-label="Sauter">↑</button></div>
+        <div class="controls"><div><kbd>Q</kbd><kbd>D</kbd> Bouger</div><div><kbd>Espace</kbd> Sauter</div><div><kbd>Clic</kbd> Grappin</div><div><kbd>R</kbd> Réessayer</div><div><kbd>Échap</kbd> Quitter</div></div>
+      </section>
+      <aside>
+        <section class="panel lobby">
+          <div class="side-head"><span class="side-icon" aria-hidden="true">⌁</span><div><h2>Jouer en ligne</h2><p>Jusqu’à 8 pilotes par salon</p></div></div>
+          <form id="lobby">
+            <label for="name">PSEUDO</label><input id="name" maxlength="20" placeholder="Pilote" autocomplete="nickname">
+            <label for="room">CODE DU SALON</label><input id="room" required minlength="2" maxlength="20" pattern="[A-Za-z0-9\-]{2,20}" value="FAILLE" autocapitalize="characters" spellcheck="false">
+            <details><summary>Adresse du serveur</summary><label class="sr" for="endpoint">Adresse WebSocket</label><input id="endpoint" placeholder="wss://serveur.example/play" spellcheck="false"></details>
+            <button class="primary join" id="join">Rejoindre le salon <span aria-hidden="true">→</span></button>
+            <p id="feedback" aria-live="polite"></p>
+          </form>
+          <button type="button" class="secondary" id="invite" hidden>Copier le lien d’invitation</button>
+        </section>
+        <section class="panel board">
+          <div class="side-head"><span class="side-icon" aria-hidden="true">▥</span><div><h2>Classement</h2><p id="pilotCount">Aucun pilote en piste</p></div></div>
+          <ol id="ranking"></ol>
+        </section>
+      </aside>
+    </div>
+    <footer><span>✦ &nbsp; GRAVITY RIFT</span><a id="source" href="./gravity-rift.zip" download hidden>Télécharger le projet ↓</a></footer>
+  </main>
+</body>
+</html>
